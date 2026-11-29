@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29 05:51 IST",
- "total": 6096,
+ "updated": "2026-11-29 13:20 IST",
+ "total": 6095,
  "new_total": 5,
  "new_by_group": {
   "dev": 5
@@ -8,8 +8,9 @@
  "new_hyd_by_group": {
   "dev": 1
  },
- "companies_ok": 135,
+ "companies_ok": 134,
  "companies_failed": [
+  "Microsoft",
   "NXP"
  ]
 }
