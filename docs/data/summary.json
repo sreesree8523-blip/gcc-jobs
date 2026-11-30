@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29 15:42 IST",
- "total": 6094,
- "new_total": 5,
+ "updated": "2026-11-30 05:51 IST",
+ "total": 5850,
+ "new_total": 8,
  "new_by_group": {
-  "dev": 5
+  "dev": 8
  },
  "new_hyd_by_group": {
-  "dev": 1
+  "dev": 2
  },
  "companies_ok": 134,
  "companies_failed": [
