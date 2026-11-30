@@ -1,12 +1,19 @@
 {
- "updated": "2026-11-30 05:51 IST",
- "total": 5850,
- "new_total": 8,
+ "updated": "2026-11-30 14:21 IST",
+ "total": 5832,
+ "new_total": 96,
  "new_by_group": {
-  "dev": 8
+  "lnd": 3,
+  "dev": 69,
+  "ops_lead": 1,
+  "product": 11,
+  "agile": 2,
+  "eng_lead": 10
  },
  "new_hyd_by_group": {
-  "dev": 2
+  "dev": 23,
+  "product": 2,
+  "eng_lead": 5
  },
  "companies_ok": 134,
  "companies_failed": [
