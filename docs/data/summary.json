@@ -1,23 +1,22 @@
 {
- "updated": "2026-11-30 16:57 IST",
- "total": 5875,
- "new_total": 152,
+ "updated": "2026-12-01 05:51 IST",
+ "total": 5804,
+ "new_total": 70,
  "new_by_group": {
-  "dev": 108,
-  "lnd": 5,
-  "product": 17,
-  "ops_lead": 2,
-  "eng_lead": 18,
-  "agile": 2
+  "dev": 54,
+  "eng_lead": 9,
+  "lnd": 1,
+  "product": 6
  },
  "new_hyd_by_group": {
-  "dev": 27,
-  "product": 5,
-  "eng_lead": 6
+  "dev": 19,
+  "product": 1,
+  "eng_lead": 1
  },
- "companies_ok": 134,
+ "companies_ok": 133,
  "companies_failed": [
   "Microsoft",
-  "NXP"
+  "NXP",
+  "Qualcomm"
  ]
 }
