@@ -1014,6 +1014,26 @@
    "ats": "greenhouse",
    "token": "zscaler",
    "sector": "Technology"
+  },
+  {
+   "name": "Teladoc Health",
+   "ats": "workday",
+   "tenant": "teladoc",
+   "wd": 503,
+   "site": "teladochealth_is_hiring",
+   "sector": "Healthcare & Pharma"
+  },
+  {
+   "name": "Inovalon",
+   "ats": "ashby",
+   "token": "inovalon",
+   "sector": "Healthcare & Pharma"
+  },
+  {
+   "name": "Hinge Health",
+   "ats": "ashby",
+   "token": "hinge-health",
+   "sector": "Healthcare & Pharma"
   }
  ]
 }
