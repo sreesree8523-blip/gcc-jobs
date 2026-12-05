@@ -68,6 +68,17 @@ AGILE = [
        r"agile transformation (lead|manager|coach))\b"),
     rx(r"\brte\b"),
 ]
+# Close alternatives to Agile Delivery Manager (shown in the same "Scrum / Agile / Delivery" group).
+# Only manager/lead level: director/head/VP delivery titles stay in Ops leadership.
+DELIVERY = [
+    rx(r"\bdelivery (manager|lead)\b"),
+    rx(r"\b(delivery|project|program|programme) (manager|lead)\b.{0,25}\b(agile|scrum)\b"),
+    rx(r"\b(technical|it|technology|software|digital|engineering|agile|scrum) (program|programme|project) manager\b"),
+    rx(r"\b(tpm|release manager|release train lead|delivery excellence (manager|lead))\b"),
+]
+DELIVERY_NOT = rx(r"\b(service delivery|customer delivery|last mile|logistics|fleet|food|warehouse|"
+                  r"sales|construction|civil|site engineer|clinical)\b")
+DELIVERY_LEAD = rx(rf"\b{LEAD}\b")
 DEV_NOT = rx(r"\b(sales engineer|pre-?sales|field service|service engineer|civil|mechanical|"
              r"electrical engineer|hardware|analog|rf engineer|validation engineer|"
              r"manufacturing|process engineer|chemical|mechatronics|sales|recruit)")
@@ -117,6 +128,9 @@ def classify(title):
     t = t_rest
     if any(p.search(t) for p in PRODUCT) and not rx(r"production|product (engineer|developer|security|design engineer)").search(t):
         return "product"
+    if (any(p.search(t) for p in DELIVERY) and not DELIVERY_NOT.search(t)
+            and not DELIVERY_LEAD.search(t)):
+        return "agile"
     if any(p.search(t) for p in DEV) and not DEV_NOT.search(t):
         return "dev"
     return None
