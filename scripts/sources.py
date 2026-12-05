@@ -620,7 +620,7 @@ def fetch_rmk(c, keep=None, cap=80):
             seen.add(url); new += 1
             lm = re.search(r'class="jobLocation[^"]*"[^>]*>(.*?)</span>', r, re.S)
             loc = _clean(lm.group(1)) if lm else ""
-            if not (is_india(loc) or re.search(r", IN\b", loc)):
+            if not (is_india(loc) or re.search(r", IN, \d{6}\b", loc)) or re.search(r", US\b", loc):
                 continue
             dm = re.search(r'class="jobDate[^"]*"[^>]*>(.*?)</span>', r, re.S)
             out.append({"title": _clean(m.group(2)), "url": url, "location": loc,
