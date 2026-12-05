@@ -538,7 +538,101 @@ def fetch_himalayas(c, keep=None, cap=1000):
     return out
 
 
+
+# ---------------------------------------------------------------- HTML career sites (iCIMS, SuccessFactors RMK)
+def http_text(url, timeout=None):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*",
+                                               "Accept-Language": "en-US,en;q=0.9"})
+    last = None
+    for attempt in range(HTTP_RETRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout or HTTP_TIMEOUT) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}"
+            if e.code not in (429, 500, 502, 503, 504):
+                break
+            time.sleep(3 * (attempt + 1))
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            last = str(e)[:120]
+            time.sleep(2 * (attempt + 1))
+    raise FetchError(last or "failed")
+
+
+def _clean(t):
+    import html as _h
+    return re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
+
+
+def fetch_icims(c, keep=None, cap=60):
+    """iCIMS portal, e.g. host globalcareers-cotiviti.icims.com. Reads the listing pages."""
+    host = c["host"]
+    out, seen = [], set()
+    for page in range(cap):
+        h = http_text(f"https://{host}/jobs/search?ss=1&in_iframe=1&pr={page}")
+        links = list(re.finditer(r'href="(https://[^"]+/jobs/(\d+)/[^"]*?/job)[^"]*"[^>]*>(.*?)</a>', h, re.S))
+        if not links:
+            if page == 0:
+                raise FetchError("no iCIMS job links")
+            break
+        new = 0
+        for i, m in enumerate(links):
+            url, jid, inner = m.group(1), m.group(2), m.group(3)
+            if jid in seen:
+                continue
+            seen.add(jid); new += 1
+            end = links[i + 1].start() if i + 1 < len(links) else len(h)
+            chunk = h[m.end():end]
+            title = _clean(inner)
+            title = re.sub(r"^\s*(Title|Job Title)\s*", "", title)
+            lm = re.search(r"Locations?</span>\s*(?:<[^>]+>\s*)*([^<]+)", chunk)
+            loc = _clean(lm.group(1)) if lm else _clean(chunk)[:120]
+            if not is_india(loc) and not re.search(r"\bIN-", loc):
+                continue
+            pm = re.search(r"Posted Date</span>\s*(?:<[^>]+>\s*)*([^<]+)", chunk)
+            out.append({"title": title, "url": url, "location": loc.replace("IN-", "").strip() or "India",
+                        "posted_date": None, "ext_id": jid, "_raw": {"posted": _clean(pm.group(1)) if pm else None}})
+        if new == 0:
+            break
+    return out
+
+
+def fetch_rmk(c, keep=None, cap=80):
+    """SAP SuccessFactors career site (RMK), e.g. host jobs.gainwelltechnologies.com."""
+    host = c["host"]
+    out, seen = [], set()
+    for page in range(cap):
+        h = http_text(f"https://{host}/search/?q=&sortColumn=referencedate&sortDirection=desc&startrow={page * 25}")
+        rows = re.findall(r'<tr class="data-row[^"]*">(.*?)</tr>', h, re.S)
+        if not rows:
+            if page == 0:
+                raise FetchError("no RMK rows")
+            break
+        new = 0
+        for r in rows:
+            m = re.search(r'<a[^>]+href="(/job/[^"]+)"[^>]*class="jobTitle-link"[^>]*>(.*?)</a>', r, re.S) or \
+                re.search(r'<a[^>]+class="jobTitle-link"[^>]+href="(/job/[^"]+)"[^>]*>(.*?)</a>', r, re.S)
+            if not m:
+                continue
+            url = f"https://{host}{m.group(1)}"
+            if url in seen:
+                continue
+            seen.add(url); new += 1
+            lm = re.search(r'class="jobLocation[^"]*"[^>]*>(.*?)</span>', r, re.S)
+            loc = _clean(lm.group(1)) if lm else ""
+            if not (is_india(loc) or re.search(r", IN\b", loc)):
+                continue
+            dm = re.search(r'class="jobDate[^"]*"[^>]*>(.*?)</span>', r, re.S)
+            out.append({"title": _clean(m.group(2)), "url": url, "location": loc,
+                        "posted_date": None, "ext_id": m.group(1), "_raw": {"date": _clean(dm.group(1)) if dm else None}})
+        if new == 0:
+            break
+    return out
+
+
 FETCHERS = {
+    "icims": fetch_icims,
+    "rmk": fetch_rmk,
     "himalayas": fetch_himalayas,
     "goldman": fetch_goldman,
     "eightfold": fetch_eightfold,
