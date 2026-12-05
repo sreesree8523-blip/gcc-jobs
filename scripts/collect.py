@@ -79,6 +79,14 @@ DELIVERY = [
 DELIVERY_NOT = rx(r"\b(service delivery|customer delivery|last mile|logistics|fleet|food|warehouse|"
                   r"sales|construction|civil|site engineer|clinical)\b")
 DELIVERY_LEAD = rx(rf"\b{LEAD}\b")
+# Business Analyst: senior levels only. Plain and "Senior" BA roles in Hyderabad typically pay about
+# 9-20 LPA (PayScale, Dec 2026), below the page owner's last CTC; Lead/Principal/Manager and bank
+# AVP/VP-rank BA roles reach roughly 25-35 LPA. Data, finance and other analytics BAs are left out.
+BA = rx(r"\b(business analyst|business systems analyst|business analysis)\b")
+BA_NOT = rx(r"\b(data|financial|finance|credit|risk|bi|business intelligence|reporting|research|sales|"
+            r"marketing|hr|pricing|fp&a|commercial|supply chain|tax|audit|insights?)\b")
+BA_SENIOR = rx(r"\b(lead|principal|staff|manager|head|director|expert|avp|vp|assistant vice president|"
+               r"vice president)\b")
 DEV_NOT = rx(r"\b(sales engineer|pre-?sales|field service|service engineer|civil|mechanical|"
              r"electrical engineer|hardware|analog|rf engineer|validation engineer|"
              r"manufacturing|process engineer|chemical|mechatronics|sales|recruit)")
@@ -112,6 +120,8 @@ def classify(title):
     t = title or ""
     if any(p.search(t) for p in LND) and not LND_NOT.search(t):
         return "lnd"
+    if BA.search(t) and not BA_NOT.search(t) and BA_SENIOR.search(t):
+        return "ba"
     # Banks use VP/AVP as ranks for individual contributors ("Software Engineer - VP").
     lead_t = RANK_PREFIX.sub("", RANK_SUFFIX.sub("", t))
     if IC_NOUN.search(lead_t) and not STRONG_LEAD.search(lead_t):
@@ -279,7 +289,7 @@ def main():
 # ------------------------------------------------------------------ scoring shortlist
 # Jobs that could suit the owner of this page (Product / Scrum-Agile, Hyderabad or remote, recent),
 # with their full public descriptions, for the private daily scoring step.
-CAND_GROUPS = {"product", "agile"}
+CAND_GROUPS = {"product", "agile", "ba"}
 CAND_CITIES = {"Hyderabad", "Remote"}
 CAND_DAYS = 14
 CAND_MAX = 150
