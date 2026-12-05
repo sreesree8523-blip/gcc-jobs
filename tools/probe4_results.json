@@ -1,0 +1,35 @@
+{
+ "tests": [
+  {
+   "name": "Cotiviti",
+   "ok": false,
+   "error": "FetchError: HTTP 405"
+  },
+  {
+   "name": "Gainwell Technologies",
+   "ok": true,
+   "india": 10,
+   "sample": [
+    "Contract Management | Bangalore, KA, IN, 560100 +1 more\u2026 | https://jobs.gainwelltechnologies.com/job/Bangalore-Contract-Management-KA-560100/1419924300/",
+    "FileNet with Java Developer | Bangalore, KA, IN, 560100 | https://jobs.gainwelltechnologies.com/job/Bangalore-FileNet-with-Java-Developer-KA-560100/1416561000/",
+    "Application Developer (AWS Connect, Terraform) | Bangalore, KA, IN, 560100 | https://jobs.gainwelltechnologies.com/job/Bangalore-Application-Developer-%28AWS-Connect%2C-Terraform%29-KA-560100/1424762200/",
+    "IT Internal Auditor | Bangalore, KA, IN, 560100 | https://jobs.gainwelltechnologies.com/job/Bangalore-IT-Internal-Auditor-KA-560100/1443491400/",
+    "Advisor Application Designer | Chennai, TN, IN, 600032 | https://jobs.gainwelltechnologies.com/job/Chennai-Advisor-Application-Designer-TN-600032/1452573300/",
+    "Call Center Representative - Indianapolis, IN - Hybrid | Indianapolis, IN, US, 46204-1077 | https://jobs.gainwelltechnologies.com/job/Indianapolis-Call-Center-Representative-Indianapolis%2C-IN-Hybrid-IN-46204-1077/1357234600/",
+    "Performance Test Engineer | Bangalore, KA, IN, 560100 | https://jobs.gainwelltechnologies.com/job/Bangalore-Performance-Test-Engineer-KA-560100/1452209600/",
+    "C# .Net Lead (US Healthcare Provider Enrollment) | Chennai, TN, IN, 600032 +1 more\u2026 | https://jobs.gainwelltechnologies.com/job/Chennai-C-_Net-Lead-%28US-Healthcare-Provider-Enrollment%29-TN-600032/1430971800/",
+    "Data Science AI Engineer, Professional 2 | Bangalore, KA, IN, 560100 | https://jobs.gainwelltechnologies.com/job/Bangalore-Data-Science-AI-Engineer%2C-Professional-2-KA-560100/1451346700/",
+    "Provider Revalidation Field Representative - Indiana | Indianapolis, IN, US, 46204-1077 +1 more\u2026 | https://jobs.gainwelltechnologies.com/job/Indianapolis-Provider-Revalidation-Field-Representative-Indiana-IN-46204-1077/1401137800/"
+   ]
+  }
+ ],
+ "html": {
+  "icims_p0": {
+   "error": "HTTP 405"
+  },
+  "rmk_p0": {
+   "len": 111310,
+   "snip": "                                       copyInputFieldsToForm('.filter-input');\n                                                        $searchfilter.trigger('submit');\n                                                    }\n                                                });\n                                            });\n                                            $searchfilter.submit(function(e){\n                                                copyInputFieldsToForm('.filter-input');\n                                            });\n                                            function copyInputFieldsToForm(selector) {\n                                                $(selector).each(function(index,item){\n                                                    $item = $(item);\n                                                    var $input = $(\"<input>\").attr(\"type\", \"hidden\").attr(\"name\", $item.attr('name') ).val( $item.val() );\n                                                    $item.attr('disabled','disabled').removeAttr('id').removeAttr('name');\n                                                    $searchfilter.append( $input );\n                                                });\n                                            }\n                                        //]]>\n                                    </script>\n                                </td>\n                            </tr>\n                    </thead>\n                    <tbody>\n\n                            <tr class=\"data-row\">\n                                                <td class=\"colTitle\" headers=\"hdrTitle\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"jobTitle hidden-phone\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"/job/Any-city-Pharmacist%2C-Advisor-OH-99999/1448501600/\" class=\"jobTitle-link\">Pharmacist, Advisor</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</span>\n                                                    <div class=\"jobdetail-phone visible-phone\">\n                                                                    <span class=\"jobTitle visible-phone\">\n                                                                        <a class=\"jobTitle-link\" href=\"/job/Any-city-Pharmacist%2C-Advisor-OH-99999/1448501600/\">Pharmacist, Advisor</a>\n                                                                    </span>\n                                                                    <span class=\"jobLocation visible-phone\">\n        \n        <span class=\"jobLocation\">\n            Any city, OH, US, 99999\n            \n        </span></span>\n                                                                    <span class=\"jobDate visible-phone\">Dec 5, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t\t                </span>\n                                                                    <span class=\"jobDistance visible-phone\">0.00 mi</span>\n                                                    </div>\n                                                </td>\n\t\t\t\t\t\t\t\t\t\t\t<td class=\"colLocation hidden-phone\" headers=\"hdrLocation\">\n        \n        <span class=\"jobLocation\">\n            Any city, OH, US, 99999\n            \n        </span>\n\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t<td class=\"colDate hidden-phone\" nowrap=\"nowrap\" headers=\"hdrDate\">\n\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"jobDate\">Dec 5, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t<td class=\"colShifttype hidden-phone\" headers=\"hdrShifttype\">\n\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"jobShifttype\">Virtual (Exception only)</span>\n\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t<td class=\"hidden-phone\"></td>\n                            </tr>\n\n                            <tr class=\"data-row\">\n                                                <td class=\"colTitle\" headers=\"hdrTitle\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"jobTitle hidden-phone\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"/job/Any-city-Senior-Coding-Auditor%2C-Itemized-Bill-Reviewer-Remote-TN-99999/1428087800/\" class=\"jobTitle-link\">Senior Coding Auditor, Itemized Bill Reviewer- Remote</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</span>\n                                                    <div class=\"jobdetail-phone visible-phone\">\n                                                                    <span class=\"jobTitle visible-phone\">\n                                                                        <a class=\"jobTitle-link\" href=\"/job/Any-city-Senior-Coding-Auditor%2C-Itemized-Bill-Reviewer-Remote-TN-99999/1428087800/\">Senior Coding Auditor, Itemized Bill Reviewer- Remote</a>\n                                                                    </span>\n                                                                    <span class=\"jobLocation vis"
+  }
+ }
+}
